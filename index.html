@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenH2Chain - Enterprise Blockchain Green Hydrogen Credit System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #fafbfc;
+            color: #1a1d29;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Professional Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #e1e5e9;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #0066cc;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #0066cc, #004499);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #0066cc;
+            background: #f7faff;
+        }
+
+        .nav-cta {
+            background: #0066cc;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-cta:hover {
+            background: #0052a3;
+            transform: translateY(-1px);
+        }
+
+        /* Professional Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, #f8fbff 0%, #ffffff 100%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23e1e5e9" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #1a1d29;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.25rem;
+            color: #4a5568;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e1e5e9;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0066cc;
+            display: block;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .hero-visual {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e1e5e9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #4a5568;
+            padding: 1rem 2rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: #0066cc;
+            color: #0066cc;
+        }
+
+        /* Professional Dashboard Section */
+        .dashboard {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: #1a1d29;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #718096;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            border: 1px solid #e1e5e9;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #0066cc, #00b4d8);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+            border-color: #0066cc;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #0066cc, #004499);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1a1d29;
+        }
+
+        .card-description {
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .card-metrics {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: #f8fbff;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0066cc;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-top: 0.25rem;
+        }
+
+        /* Stakeholders Section */
+        .stakeholders {
+            padding: 80px 0;
+            background: #f8fbff;
+        }
+
+        .stakeholders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .stakeholder-card {
+            background: white;
+            border: 1px solid #e1e5e9;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .stakeholder-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border-color: #0066cc;
+        }
+
+        .stakeholder-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #0066cc, #004499);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.75rem;
+            color: white;
+        }
+
+        .stakeholder-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1a1d29;
+            margin-bottom: 1rem;
+        }
+
+        .stakeholder-description {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        /* Technology Section */
+        .tech-stack {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tech-item {
+            background: white;
+            border: 1px solid #e1e5e9;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tech-item:hover {
+            border-color: #0066cc;
+            box-shadow: 0 4px 16px rgba(0, 102, 204, 0.1);
+        }
+
+        .tech-item h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1d29;
+            margin-bottom: 0.75rem;
+        }
+
+        .tech-item p {
+            color: #4a5568;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Professional Demo Section */
+        .demo-section {
+            padding: 80px 0;
+            background: #f8fbff;
+        }
+
+        .demo-container {
+            background: white;
+            border: 1px solid #e1e5e9;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+        }
+
+        .demo-header {
+            background: linear-gradient(135deg, #0066cc, #004499);
+            color: white;
+            padding: 2rem;
+        }
+
+        .demo-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-controls {
+            display: flex;
+            gap: 0;
+            background: #f8fbff;
+            border-bottom: 1px solid #e1e5e9;
+        }
+
+        .demo-button {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            border-right: 1px solid #e1e5e9;
+            color: #4a5568;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .demo-button:last-child {
+            border-right: none;
+        }
+
+        .demo-button:hover {
+            background: white;
+            color: #0066cc;
+        }
+
+        .demo-button.active {
+            background: white;
+            color: #0066cc;
+            position: relative;
+        }
+
+        .demo-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #0066cc;
+        }
+
+        .demo-content {
+            padding: 2rem;
+            min-height: 400px;
+        }
+
+        .demo-content h3 {
+            font-size: 1.375rem;
+            font-weight: 600;
+            color: #1a1d29;
+            margin-bottom: 1rem;
+        }
+
+        .demo-content p {
+            color: #4a5568;
+            margin-bottom: 2rem;
+        }
+
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .facility-card {
+            background: #f8fbff;
+            border: 1px solid #e1e5e9;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .facility-card h4 {
+            color: #1a1d29;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .facility-metric {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .facility-metric span:first-child {
+            color: #4a5568;
+        }
+
+        .facility-metric span:last-child {
+            font-weight: 600;
+            color: #0066cc;
+        }
+
+        .transaction-log {
+            background: #f8fbff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .transaction-log h4 {
+            color: #1a1d29;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .transaction-item {
+            background: white;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .transaction-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .transaction-text {
+            color: #1a1d29;
+            font-weight: 500;
+        }
+
+        .transaction-time {
+            color: #718096;
+            font-size: 0.875rem;
+        }
+
+        /* Status indicators */
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .status-active { background: #28a745; }
+        .status-pending { background: #ffc107; }
+        .status-verified { background: #0066cc; }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .status-success {
+            background: #e6ffed;
+            color: #28a745;
+        }
+
+        .status-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-info {
+            background: #cce7ff;
+            color: #004085;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.75rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 100px 0 60px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.25rem;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .demo-controls {
+                flex-direction: column;
+            }
+            
+            .demo-button {
+                border-right: none;
+                border-bottom: 1px solid #e1e5e9;
+            }
+            
+            .facility-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .dashboard-card,
+        .stakeholder-card,
+        .tech-item {
+            animation: fadeInUp 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Professional Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">
+                <div class="logo-icon">H₂</div>
+                GreenH2Chain
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Platform</a></li>
+                <li><a href="#dashboard">Features</a></li>
+                <li><a href="#stakeholders">Stakeholders</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#demo">Demo</a></li>
+            </ul>
+            <a href="#demo" class="nav-cta">Request Demo</a>
+        </div>
+    </nav>
+
+    <!-- Professional Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Enterprise Blockchain Solution for Green Hydrogen Credits</h1>
+                    <p class="subtitle">The industry's most trusted platform for issuing, tracking, and certifying green hydrogen credits with complete transparency and regulatory compliance.</p>
+                    
+                    <div class="cta-buttons">
+                        <a href="#demo" class="btn-primary">
+                            <span>Explore Platform</span>
+                            <span>→</span>
+                        </a>
+                        <a href="#stakeholders" class="btn-secondary">
+                            <span>Learn More</span>
+                            <span>📊</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">$2.4B</span>
+                            <span class="stat-label">Credits Processed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">150+</span>
+                            <span class="stat-label">Enterprise Clients</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">99.9%</span>
+                            <span class="stat-label">System Uptime</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <h3 style="margin-bottom: 1.5rem; color: #1a1d29;">Real-Time System Status</h3>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                        <div style="background: #f8fbff; padding: 1rem; border-radius: 8px; border-left: 4px solid #28a745;">
+                            <div style="font-weight: 600; color: #1a1d29;">Active Facilities</div>
+                            <div style="font-size: 1.5rem; font-weight: 700; color: #28a745;">247</div>
+                        </div>
+                        <div style="background: #f8fbff; padding: 1rem; border-radius: 8px; border-left: 4px solid #0066cc;">
+                            <div style="font-weight: 600; color: #1a1d29;">Credits Today</div>
+                            <div style="font-size: 1.5rem; font-weight: 700; color: #0066cc;">3,247</div>
+                        </div>
+                        <div style="background: #f8fbff; padding: 1rem; border-radius: 8px; border-left: 4px solid #ffc107;">
+                            <div style="font-weight: 600; color: #1a1d29;">Pending Verification</div>
+                            <div style="font-size: 1.5rem; font-weight: 700; color: #856404;">89</div>
+                        </div>
+                        <div style="background: #f8fbff; padding: 1rem; border-radius: 8px; border-left: 4px solid #6f42c1;">
+                            <div style="font-weight: 600; color: #1a1d29;">Market Cap</div>
+                            <div style="font-size: 1.5rem; font-weight: 700; color: #6f42c1;">$45.2M</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Dashboard Section -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Platform Capabilities</h2>
+                <p class="section-subtitle">Comprehensive blockchain-based solution designed for enterprise-scale green hydrogen credit management with industry-leading security and compliance.</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">⚡</div>
+                        <div class="card-title">Automated Credit Issuance</div>
+                    </div>
+                    <p class="card-description">Smart contracts automatically issue verified green hydrogen credits based on real-time renewable energy validation and production metrics with full audit trail.</p>
+                    <div class="card-metrics">
+                        <div>
+                            <div class="metric-value">1,247</div>
+                            <div class="metric-label">Credits Issued Today</div>
+                        </div>
+                        <div class="status-badge status-success">Active</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔍</div>
+                        <div class="card-title">Tracking & Verification</div>
+                    </div>
+                    <p class="card-description">Complete immutable audit trail from production to retirement with integrated third-party verification and regulatory compliance monitoring.</p>
+                    <div class="card-metrics">
+                        <div>
+                            <div class="metric-value">99.8%</div>
+                            <div class="metric-label">Verification Rate</div>
+                        </div>
+                        <div class="status-badge status-info">Verified</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">🛡</div>
+                        <div class="card-title">Fraud Prevention</div>
+                    </div>
+                    <p class="card-description">Advanced cryptographic algorithms prevent double counting and fraudulent transactions through consensus mechanisms and real-time monitoring.</p>
+                    <div class="card-metrics">
+                        <div>
+                            <div class="metric-value">0</div>
+                            <div class="metric-label">Fraud Incidents</div>
+                        </div>
+                        <div class="status-badge status-success">Secure</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <div class="card-title">Enterprise Analytics</div>
+                    </div>
+                    <p class="card-description">Comprehensive business intelligence with real-time market data, regulatory reporting, and compliance dashboards for stakeholders.</p>
+                    <div class="card-metrics">
+                        <div>
+                            <div class="metric-value">$45.2M</div>
+                            <div class="metric-label">Total Market Value</div>
+                        </div>
+                        <div class="status-badge status-warning">Live</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stakeholders Section -->
+    <section class="stakeholders" id="stakeholders">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Ecosystem Stakeholders</h2>
+                <p class="section-subtitle">Connecting all participants in the green hydrogen value chain through secure, transparent, and efficient blockchain infrastructure.</p>
+            </div>
+            
+            <div class="stakeholders-grid">
+                <div class="stakeholder-card">
+                    <div class="stakeholder-icon">🏭</div>
+                    <h3 class="stakeholder-title">Green H₂ Producers</h3>
+                    <p class="stakeholder-description">Renewable energy-powered hydrogen production facilities that generate, register, and monetize verified green hydrogen credits through our blockchain platform.</p>
+                </div>
+
+                <div class="stakeholder-card">
+                    <div class="stakeholder-icon">🏛</div>
+                    <h3 class="stakeholder-title">Regulatory Authorities</h3>
+                    <p class="stakeholder-description">Government agencies and regulatory bodies that oversee compliance, verify production standards, and ensure market integrity through our audit tools.</p>
+                </div>
+
+                <div class="stakeholder-card">
+                    <div class="stakeholder-icon">🏢</div>
+                    <h3 class="stakeholder-title">Industrial Buyers</h3>
+                    <p class="stakeholder-description">Steel, ammonia, transport, and chemical companies purchasing verified green hydrogen credits to meet sustainability mandates and carbon neutrality goals.</p>
+                </div>
+
+                <div class="stakeholder-card">
+                    <div class="stakeholder-icon">✅</div>
+                    <h3 class="stakeholder-title">Certification Bodies</h3>
+                    <p class="stakeholder-description">Independent third-party validators and auditors ensuring production authenticity, quality standards, and environmental compliance certification.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section class="tech-stack" id="technology">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Enterprise Technology Stack</h2>
+                <p class="section-subtitle">Built on enterprise-grade blockchain infrastructure with military-grade security, scalability, and regulatory compliance capabilities.</p>
+            </div>
+            
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h3>🔗 Blockchain Infrastructure</h3>
+                    <p>Enterprise Ethereum with Layer 2 scaling solutions for high-throughput, low-cost transactions with institutional-grade security</p>
+                </div>
+                <div class="tech-item">
+                    <h3>📝 Smart Contracts</h3>
+                    <p>Audited smart contracts for automated credit lifecycle management with built-in regulatory compliance and governance</p>
+                </div>
+                <div class="tech-item">
+                    <h3>🌐 Enterprise APIs</h3>
+                    <p>RESTful and GraphQL APIs with OAuth 2.0 authentication for seamless ERP and existing system integration</p>
+                </div>
+                <div class="tech-item">
+                    <h3>🆔 Digital Identity</h3>
+                    <p>Zero-knowledge identity verification with multi-factor authentication and role-based access control (RBAC)</p>
+                </div>
+                <div class="tech-item">
+                    <h3>☁ Cloud Infrastructure</h3>
+                    <p>Multi-cloud deployment with automatic failover, data redundancy, and 99.99% uptime SLA guarantee</p>
+                </div>
+                <div class="tech-item">
+                    <h3>🔐 Enterprise Security</h3>
+                    <p>End-to-end encryption, HSM key management, and SOC 2 Type II compliance with advanced threat detection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Demo Section -->
+    <section class="demo-section" id="demo">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Interactive Platform Demo</h2>
+                <p class="section-subtitle">Experience the GreenH2Chain platform capabilities through our comprehensive live demonstration environment.</p>
+            </div>
+            
+            <div class="demo-container">
+                <div class="demo-header">
+                    <h3>Platform Control Center</h3>
+                    <p>Real-time monitoring and management of enterprise green hydrogen credit operations</p>
+                </div>
+
+                <div class="demo-controls">
+                    <button class="demo-button active" onclick="showDemo('production')">Production Monitoring</button>
+                    <button class="demo-button" onclick="showDemo('certification')">Certification Process</button>
+                    <button class="demo-button" onclick="showDemo('trading')">Credit Trading</button>
+                    <button class="demo-button" onclick="showDemo('verification')">Blockchain Verification</button>
+                </div>
+                
+                <div class="demo-content" id="demo-content">
+                    <h3>Green Hydrogen Production Dashboard</h3>
+                    <p>Real-time monitoring and analytics for renewable energy-powered hydrogen production facilities with automated credit generation.</p>
+                    
+                    <div class="facility-grid">
+                        <div class="facility-card">
+                            <h4>🏭 Facility Alpha-001</h4>
+                            <div class="facility-metric">
+                                <span>Production Rate:</span>
+                                <span>124.5 kg/h</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Energy Source:</span>
+                                <span style="color: #28a745;">Solar (100%)</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Credits/Hour:</span>
+                                <span>12.45 GH2C</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Status:</span>
+                                <span class="status-badge status-success">Operational</span>
+                            </div>
+                        </div>
+
+                        <div class="facility-card">
+                            <h4>🌀 Facility Beta-002</h4>
+                            <div class="facility-metric">
+                                <span>Production Rate:</span>
+                                <span>89.2 kg/h</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Energy Source:</span>
+                                <span style="color: #28a745;">Wind (100%)</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Credits/Hour:</span>
+                                <span>8.92 GH2C</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Status:</span>
+                                <span class="status-badge status-success">Operational</span>
+                            </div>
+                        </div>
+
+                        <div class="facility-card">
+                            <h4>💧 Facility Gamma-003</h4>
+                            <div class="facility-metric">
+                                <span>Production Rate:</span>
+                                <span>156.8 kg/h</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Energy Source:</span>
+                                <span style="color: #28a745;">Hydro (100%)</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Credits/Hour:</span>
+                                <span>15.68 GH2C</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Status:</span>
+                                <span class="status-badge status-warning">Maintenance</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="transaction-log">
+                        <h4>Recent System Activities</h4>
+                        <div id="transaction-list">
+                            <div class="transaction-item">
+                                <span class="transaction-text">Credit batch issued: 12.45 GH2C to Facility Alpha-001</span>
+                                <span class="transaction-time">14:23:45</span>
+                            </div>
+                            <div class="transaction-item">
+                                <span class="transaction-text">Third-party verification completed by GreenCert International</span>
+                                <span class="transaction-time">14:22:18</span>
+                            </div>
+                            <div class="transaction-item">
+                                <span class="transaction-text">Credit transfer: 25.5 GH2C from Beta-002 to SteelCorp AG</span>
+                                <span class="transaction-time">14:21:07</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer style="background: #1a1d29; color: white; padding: 60px 0 30px;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                <div>
+                    <div class="logo" style="color: white; margin-bottom: 1rem;">
+                        <div class="logo-icon">H₂</div>
+                        GreenH2Chain
+                    </div>
+                    <p style="color: #a0aec0; line-height: 1.6;">The enterprise blockchain solution trusted by industry leaders for transparent, secure, and compliant green hydrogen credit management.</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: white;">Platform</h4>
+                    <ul style="list-style: none; color: #a0aec0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #a0aec0; text-decoration: none;">Features</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #a0aec0; text-decoration: none;">Security</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #a0aec0; text-decoration: none;">Compliance</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #a0aec0; text-decoration: none;">API Documentation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: white;">Company</h4>
+                    <ul style="list-style: none; color: #a0aec0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #a0aec0; text-decoration: none;">About Us</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #a0aec0; text-decoration: none;">Careers</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #a0aec0; text-decoration: none;">Partners</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #a0aec0; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: white;">Contact Sales</h4>
+                    <p style="color: #a0aec0; margin-bottom: 1rem;">Ready to transform your green hydrogen operations?</p>
+                    <a href="#" class="btn-primary" style="display: inline-block;">Schedule Demo</a>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #2d3748; padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <p style="color: #a0aec0;">© 2024 GreenH2Chain. All rights reserved. | SOC 2 Type II Certified | ISO 27001 Compliant</p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="#" style="color: #a0aec0; text-decoration: none;">Privacy Policy</a>
+                    <a href="#" style="color: #a0aec0; text-decoration: none;">Terms of Service</a>
+                    <a href="#" style="color: #a0aec0; text-decoration: none;">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Professional Demo Functionality
+        const demoData = {
+            production: {
+                title: 'Green Hydrogen Production Dashboard',
+                content: `
+                    <p>Real-time monitoring and analytics for renewable energy-powered hydrogen production facilities with automated credit generation.</p>
+                    
+                    <div class="facility-grid">
+                        <div class="facility-card">
+                            <h4>🏭 Facility Alpha-001</h4>
+                            <div class="facility-metric">
+                                <span>Production Rate:</span>
+                                <span>124.5 kg/h</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Energy Source:</span>
+                                <span style="color: #28a745;">Solar (100%)</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Credits/Hour:</span>
+                                <span>12.45 GH2C</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Status:</span>
+                                <span class="status-badge status-success">Operational</span>
+                            </div>
+                        </div>
+
+                        <div class="facility-card">
+                            <h4>🌀 Facility Beta-002</h4>
+                            <div class="facility-metric">
+                                <span>Production Rate:</span>
+                                <span>89.2 kg/h</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Energy Source:</span>
+                                <span style="color: #28a745;">Wind (100%)</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Credits/Hour:</span>
+                                <span>8.92 GH2C</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Status:</span>
+                                <span class="status-badge status-success">Operational</span>
+                            </div>
+                        </div>
+
+                        <div class="facility-card">
+                            <h4>💧 Facility Gamma-003</h4>
+                            <div class="facility-metric">
+                                <span>Production Rate:</span>
+                                <span>156.8 kg/h</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Energy Source:</span>
+                                <span style="color: #28a745;">Hydro (100%)</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Credits/Hour:</span>
+                                <span>15.68 GH2C</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Status:</span>
+                                <span class="status-badge status-warning">Maintenance</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            certification: {
+                title: 'Enterprise Certification Management',
+                content: `
+                    <p>Automated third-party verification and certification workflows with full regulatory compliance and audit trail capabilities.</p>
+                    
+                    <div class="facility-grid">
+                        <div class="facility-card">
+                            <h4>✅ Certified Production Batch #GH2024-A001</h4>
+                            <div class="facility-metric">
+                                <span>Volume:</span>
+                                <span>1,250 kg</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Purity Level:</span>
+                                <span>99.97%</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Renewable %:</span>
+                                <span style="color: #28a745;">100%</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Certifier:</span>
+                                <span>GreenCert International</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Status:</span>
+                                <span class="status-badge status-success">Verified</span>
+                            </div>
+                        </div>
+
+                        <div class="facility-card">
+                            <h4>⏳ Verification In Progress #GH2024-B002</h4>
+                            <div class="facility-metric">
+                                <span>Volume:</span>
+                                <span>890 kg</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Estimated Completion:</span>
+                                <span>2.5 hours</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Verification Stage:</span>
+                                <span>Energy Source Audit</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Status:</span>
+                                <span class="status-badge status-warning">Under Review</span>
+                            </div>
+                        </div>
+
+                        <div class="facility-card">
+                            <h4>📋 Compliance Report #CR-2024-Q1</h4>
+                            <div class="facility-metric">
+                                <span>Total Credits:</span>
+                                <span>24,580 GH2C</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Compliance Rate:</span>
+                                <span style="color: #28a745;">99.8%</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Audit Date:</span>
+                                <span>March 15, 2024</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Status:</span>
+                                <span class="status-badge status-info">Approved</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            trading: {
+                title: 'Enterprise Credit Trading Platform',
+                content: `
+                    <p>Secure institutional-grade marketplace for trading verified green hydrogen credits with automated settlement and compliance reporting.</p>
+                    
+                    <div class="facility-grid">
+                        <div class="facility-card">
+                            <h4>🔄 Active Trade Order #TO-2024-0247</h4>
+                            <div class="facility-metric">
+                                <span>Buyer:</span>
+                                <span>SteelCorp AG</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Volume:</span>
+                                <span>500 GH2C</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Price:</span>
+                                <span>$12.50/credit</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Status:</span>
+                                <span class="status-badge status-info">Matched</span>
+                            </div>
+                        </div>
+
+                        <div class="facility-card">
+                            <h4>✅ Completed Transaction #TX-2024-1156</h4>
+                            <div class="facility-metric">
+                                <span>Buyer:</span>
+                                <span>AmmoniaPlus Ltd</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Volume:</span>
+                                <span>1,200 GH2C</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Total Value:</span>
+                                <span>$14,160.00</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Settlement:</span>
+                                <span class="status-badge status-success">Complete</span>
+                            </div>
+                        </div>
+
+                        <div class="facility-card">
+                            <h4>📈 Market Analytics</h4>
+                            <div class="facility-metric">
+                                <span>Current Price:</span>
+                                <span>$12.45/GH2C</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>24h Volume:</span>
+                                <span>8,247 GH2C</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Market Cap:</span>
+                                <span>$45.2M</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Trend:</span>
+                                <span style="color: #28a745;">+2.4% ↑</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            verification: {
+                title: 'Blockchain Security & Verification',
+                content: `
+                    <p>Enterprise-grade blockchain infrastructure with advanced fraud prevention, immutable audit trails, and real-time security monitoring.</p>
+                    
+                    <div class="facility-grid">
+                        <div class="facility-card">
+                            <h4>🔗 Blockchain Network Status</h4>
+                            <div class="facility-metric">
+                                <span>Network:</span>
+                                <span>Ethereum Layer 2</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Block Height:</span>
+                                <span>18,245,692</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Gas Price:</span>
+                                <span>12 gwei</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Network Health:</span>
+                                <span class="status-badge status-success">Optimal</span>
+                            </div>
+                        </div>
+
+                        <div class="facility-card">
+                            <h4>🛡 Security Monitoring</h4>
+                            <div class="facility-metric">
+                                <span>Active Threats:</span>
+                                <span style="color: #28a745;">0</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Fraud Attempts:</span>
+                                <span>3 (Blocked)</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>System Uptime:</span>
+                                <span>99.98%</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Security Level:</span>
+                                <span class="status-badge status-success">Maximum</span>
+                            </div>
+                        </div>
+
+                        <div class="facility-card">
+                            <h4>🚨 Recent Security Alert</h4>
+                            <div class="facility-metric">
+                                <span>Alert Type:</span>
+                                <span>Double-spend Attempt</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Source:</span>
+                                <span>0x3a4b...7f2d</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Action Taken:</span>
+                                <span>Address Blacklisted</span>
+                            </div>
+                            <div class="facility-metric">
+                                <span>Status:</span>
+                                <span class="status-badge status-success">Resolved</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function showDemo(type) {
+            // Update button states
+            document.querySelectorAll('.demo-button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update content
+            const content = demoData[type];
+            document.getElementById('demo-content').innerHTML = `
+                <h3>${content.title}</h3>
+                ${content.content}
+                <div class="transaction-log">
+                    <h4>System Activity Log</h4>
+                    <div id="transaction-list"></div>
+                </div>
+            `;
+            
+            // Simulate real-time updates
+            simulateActivityLog(type);
+        }
+
+        function simulateActivityLog(type) {
+            const activities = {
+                production: [
+                    'Credit batch issued: 12.45 GH2C to Facility Alpha-001',
+                    'Energy source verification completed for Beta-002',
+                    'Production milestone achieved: 10,000 kg total output',
+                    'New renewable energy certificate integrated',
+                    'Facility Gamma-003 scheduled for maintenance'
+                ],
+                certification: [
+                    'Third-party audit initiated by GreenCert International',
+                    'Compliance verification completed for Batch #GH2024-A001',
+                    'Regulatory report submitted to authorities',
+                    'Quality assurance check passed: 99.97% purity confirmed',
+                    'Certificate issuance approved for 1,250 kg batch'
+                ],
+                trading: [
+                    'Trade order matched: 500 GH2C @ $12.50',
+                    'Settlement completed for Transaction #TX-2024-1156',
+                    'Market maker quote updated: $12.45/GH2C',
+                    'Large block trade executed: 2,500 GH2C',
+                    'Daily trading volume milestone reached'
+                ],
+                verification: [
+                    'Blockchain consensus achieved for Block #18,245,692',
+                    'Smart contract execution: Credit transfer verified',
+                    'Security scan completed: No threats detected',
+                    'Fraud prevention algorithm updated',
+                    'Network performance optimized: 99.98% uptime'
+                ]
+            };
+
+            const activityList = activities[type] || activities.production;
+            const container = document.getElementById('transaction-list');
+            
+            if (container) {
+                container.innerHTML = '';
+                
+                activityList.forEach((activity, index) => {
+                    setTimeout(() => {
+                        const item = document.createElement('div');
+                        item.className = 'transaction-item';
+                        item.innerHTML = `
+                            <span class="transaction-text">${activity}</span>
+                            <span class="transaction-time">${new Date().toLocaleTimeString()}</span>
+                        `;
+                        container.appendChild(item);
+                        container.scrollTop = container.scrollHeight;
+                    }, index * 1500);
+                });
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize demo with production view
+        document.addEventListener('DOMContentLoaded', function() {
+            simulateActivityLog('production');
+        });
